@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cccep3xgvtjd8"]
+
+[ext_resource type="Script" path="res://scripts/Target.cs" id="1_1j00d"]
+[ext_resource type="Texture2D" uid="uid://4m4eilestosk" path="res://assets/art/sprites/Roguelike Base Pack/Spritesheet/roguelikeSheet_transparent.png" id="2_f72it"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5tmb"]
+size = Vector2(8, 8)
+
+[node name="Target" type="Area2D"]
+collision_layer = 2
+script = ExtResource("1_1j00d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_f72it")
+region_enabled = true
+region_rect = Rect2(612, 35, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_r5tmb")
+
+[connection signal="area_entered" from="." to="." method="OnAreaEntered"]
+[connection signal="area_exited" from="." to="." method="OnAreaExited"]

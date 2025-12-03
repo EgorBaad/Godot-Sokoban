@@ -1,0 +1,101 @@
+[gd_scene load_steps=4 format=3 uid="uid://llgqjxw4wtfs"]
+
+[ext_resource type="Script" path="res://scripts/LevelCompleteView.cs" id="1_4arg5"]
+[ext_resource type="Theme" uid="uid://c0qtt5418kpw6" path="res://assets/themes/main_theme.tres" id="1_wwggg"]
+[ext_resource type="Texture2D" uid="uid://4m4eilestosk" path="res://assets/art/sprites/Roguelike Base Pack/Spritesheet/roguelikeSheet_transparent.png" id="3_2kmih"]
+
+[node name="LevelCompleteView" type="CanvasLayer"]
+script = ExtResource("1_4arg5")
+
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NextLevelButton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -64.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wwggg")
+text = "Next level"
+
+[node name="RestartButton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -8.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wwggg")
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 48.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wwggg")
+text = "Quit to main menu"
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("1_wwggg")
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="Star1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(456, 184)
+rotation = -0.47822
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_2kmih")
+region_enabled = true
+region_rect = Rect2(731.557, 187.033, 15.5605, 16.5181)
+
+[node name="Star2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(600, 144)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_2kmih")
+region_enabled = true
+region_rect = Rect2(731.557, 187.033, 15.5605, 16.5181)
+
+[node name="Star3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(736, 184)
+rotation = 0.47822
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_2kmih")
+region_enabled = true
+region_rect = Rect2(731.557, 187.033, 15.5605, 16.5181)
+
+[connection signal="pressed" from="Control/NextLevelButton" to="." method="OnNextLevelButtonPressed"]
+[connection signal="pressed" from="Control/RestartButton" to="." method="OnRestartButtonPressed"]
+[connection signal="pressed" from="Control/QuitButton" to="." method="OnQuitButtonPressed"]

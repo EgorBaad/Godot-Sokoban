@@ -1,0 +1,91 @@
+[gd_scene load_steps=12 format=4 uid="uid://cpy8p6y0vx1by"]
+
+[ext_resource type="PackedScene" uid="uid://dhca7ui13f3y7" path="res://scenes/level.tscn" id="1_1hvqh"]
+[ext_resource type="TileSet" uid="uid://b3xopw04q4f8c" path="res://assets/art/tilemaps/main.tres" id="2_mqhoi"]
+[ext_resource type="PackedScene" uid="uid://cccep3xgvtjd8" path="res://scenes/target.tscn" id="3_lrmck"]
+[ext_resource type="PackedScene" uid="uid://c0jiueg4ih8dg" path="res://scenes/box.tscn" id="4_pmohg"]
+[ext_resource type="PackedScene" uid="uid://bfwvpetsehlx8" path="res://scenes/player.tscn" id="5_h64v2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3uqd"]
+size = Vector2(159.667, 15.6666)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwp87"]
+size = Vector2(16, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4q2k7"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e53fq"]
+size = Vector2(16, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fi214"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_37j13"]
+size = Vector2(16, 16)
+
+[node name="Level" instance=ExtResource("1_1hvqh")]
+_TargetsQuantity = 2
+_MinSteps = 28
+
+[node name="LevelContent" type="StaticBody2D" parent="." index="3"]
+scale = Vector2(3, 3)
+
+[node name="TileMap" type="TileMapLayer" parent="LevelContent" index="0"]
+
+[node name="Walls" type="TileMapLayer" parent="LevelContent/TileMap" index="0"]
+tile_map_data = PackedByteArray("AAAFAAQAAgAVAAwAAAAGAAQAAgAVAAwAAAAHAAQAAgAVAAwAAAAIAAQAAgAVAAwAAAAJAAQAAgAVAAwAAAAKAAQAAgAVAAwAAAALAAQAAgAVAAwAAAAMAAQAAgAVAAwAAAAJAAkAAgAVAAwAAAAKAAkAAgAVAAwAAAALAAkAAgAVAAwAAAAMAAkAAgAVAAwAAAAHAAYAAgAVAAwAAAAGAAYAAgAVAAwAAAAFAAYAAgAVAAwAAAAIAAcAAgAWAA0AAAAIAAgAAgAWAA0AAAANAAUAAgAWAA0AAAANAAYAAgAWAA0AAAANAAcAAgAWAA0AAAANAAgAAgAWAA0AAAAEAAUAAgAWAA0AAAAEAAQAAgAXAAwAAAAEAAYAAgAXAA0AAAAIAAkAAgAXAA0AAAANAAkAAgAYAA0AAAAIAAYAAgAYAAwAAAANAAQAAgAYAAwAAAA=")
+tile_set = ExtResource("2_mqhoi")
+
+[node name="Decoration" type="TileMapLayer" parent="LevelContent/TileMap" index="1"]
+tile_map_data = PackedByteArray("AAAPAAgAAgASAAsAAAAPAAcAAgASAAoAAAAFAAIAAgASAAkAAAACAAkAAgANAAkAAAASAAUAAgANAAsAAAASAAQAAgANAAoAAAANAAIAAgAZAAkAAAAVAAEAAgApABMAAAAVAAAAAgArABMAAAAVAP//AgArABMAAAAWAAEAAgArABIAAAAXAAEAAgArABIAAAAYAAEAAgArABIAAAAZAAEAAgArABIAAAAVAAcAAgAcABYAAAAVAAYAAgAcABUAAAAUAAYAAgAbABUAAAAUAAcAAgAbABYAAAAUAAgAAgAgABAAAAAVAAgAAgAgABAAAAAUAAkAAgAbABEAAAAVAAkAAgAdABEAAAAFAAUAAgAJAAIAAAAGAAUAAgAJAAIAAAAHAAUAAgAJAAIAAAAIAAUAAgAJAAIAAAAJAAUAAgAJAAIAAAAKAAUAAgAJAAIAAAALAAUAAgAJAAIAAAAMAAUAAgAJAAIAAAAMAAYAAgAJAAIAAAAMAAcAAgAJAAIAAAAMAAgAAgAJAAIAAAALAAgAAgAJAAIAAAALAAcAAgAJAAIAAAALAAYAAgAJAAIAAAAKAAYAAgAJAAIAAAAJAAYAAgAJAAIAAAAJAAcAAgAJAAIAAAAJAAgAAgAJAAIAAAAKAAgAAgAJAAIAAAAKAAcAAgAJAAIAAAA=")
+tile_set = ExtResource("2_mqhoi")
+
+[node name="Decoration2" type="TileMapLayer" parent="LevelContent/TileMap" index="2"]
+tile_map_data = PackedByteArray("AAAVAAgAAgAcABcAAAAUAAgAAgAbABcAAAAVAAkAAgAhAAYAAAAUAAkAAgAgAAYAAAAUAAcAAgAbABYAAAAVAAcAAgAcABYAAAAVAAYAAgAcABUAAAAUAAYAAgAbABUAAAAIAAwAAgAWAAoAAAARAAIAAgAWAAoAAAAWAAwAAgAWAAoAAAAEAAkAAgAWAAsAAAAHAAcAAgAWAAsAAAACAAIAAgAWAAsAAAAOAAwAAgAYAAkAAAAWAAgAAgAtAAoAAAAYAAIAAgAxABUAAAA=")
+tile_set = ExtResource("2_mqhoi")
+
+[node name="Target" parent="LevelContent" index="1" instance=ExtResource("3_lrmck")]
+position = Vector2(88, 88)
+
+[node name="Target2" parent="LevelContent" index="2" instance=ExtResource("3_lrmck")]
+position = Vector2(136, 88)
+
+[node name="Box2" parent="LevelContent" index="3" instance=ExtResource("4_pmohg")]
+position = Vector2(136, 88)
+
+[node name="Box" parent="LevelContent" index="4" instance=ExtResource("4_pmohg")]
+position = Vector2(184, 120)
+
+[node name="Player" parent="LevelContent" index="5" instance=ExtResource("5_h64v2")]
+position = Vector2(120, 88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelContent" index="6"]
+position = Vector2(144.167, 72.1667)
+shape = SubResource("RectangleShape2D_x3uqd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LevelContent" index="7"]
+position = Vector2(216, 120)
+shape = SubResource("RectangleShape2D_jwp87")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LevelContent" index="8"]
+position = Vector2(168, 152)
+shape = SubResource("RectangleShape2D_4q2k7")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="LevelContent" index="9"]
+position = Vector2(136, 120)
+shape = SubResource("RectangleShape2D_e53fq")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="LevelContent" index="10"]
+position = Vector2(96, 104)
+shape = SubResource("RectangleShape2D_fi214")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="LevelContent" index="11"]
+position = Vector2(72, 88)
+shape = SubResource("RectangleShape2D_37j13")
+
+[connection signal="TargetEmptied" from="LevelContent/Target" to="." method="OnTargetEmptied"]
+[connection signal="TargetReached" from="LevelContent/Target" to="." method="OnTargetReached"]
+[connection signal="TargetEmptied" from="LevelContent/Target2" to="." method="OnTargetEmptied"]
+[connection signal="TargetReached" from="LevelContent/Target2" to="." method="OnTargetReached"]
+[connection signal="StepPerformed" from="LevelContent/Player" to="." method="OnPlayerStepPerformed"]

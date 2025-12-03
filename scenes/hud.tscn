@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxsj3drf52ovp"]
+
+[ext_resource type="Script" path="res://scripts/Hud.cs" id="1_b8joy"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_b8joy")
+
+[node name="StepsLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Steps: "

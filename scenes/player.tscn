@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfwvpetsehlx8"]
+
+[ext_resource type="PackedScene" uid="uid://sod5t3anqy7f" path="res://scenes/character.tscn" id="1_ahj4t"]
+[ext_resource type="Script" path="res://scripts/Player.cs" id="2_srw3h"]
+
+[node name="Player" instance=ExtResource("1_ahj4t")]
+script = ExtResource("2_srw3h")
+
+[node name="Sprite2D" parent="." index="1"]
+region_rect = Rect2(17, 154, 16, 16)
+
+[node name="CollisionDetector" type="RayCast2D" parent="." index="2"]
+target_position = Vector2(0, 0)
+collide_with_areas = true

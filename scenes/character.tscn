@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://sod5t3anqy7f"]
+
+[ext_resource type="Texture2D" uid="uid://cgbwaq4g8fabx" path="res://assets/art/sprites/Roguelike Characters Pack/Spritesheet/roguelikeChar_transparent.png" id="1_q5tbi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo072"]
+size = Vector2(10, 10)
+
+[node name="Character" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_mo072")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_q5tbi")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
